@@ -18,19 +18,21 @@ spring:
       max-file-size: 25MB
       max-request-size: 50MB
 
-  #gemini (openai-compatible) configurations
+  #google genai (gemini) configurations
   ai:
-    openai:
-      base-url: https://generativelanguage.googleapis.com/v1beta/openai
-      api-key: ${GEMINI_API_KEY:demokey}
-      chat:
-        options:
-          model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
-          temperature: 0.2
-      embedding:
-        options:
-          model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
-          dimensions: 1536
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY:demokey}
+        chat:
+          options:
+            model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
+            temperature: 0.2
+        embedding:
+          api-key: ${GEMINI_API_KEY:demokey}
+          text:
+            options:
+              model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+              dimensions: 1536
     vectorstore:
       pgvector:
         index-type: HNSW
