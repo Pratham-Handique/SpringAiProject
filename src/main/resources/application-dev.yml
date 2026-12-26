@@ -16,17 +16,21 @@ spring:
   servlet:
     multipart:
       max-file-size: 25MB
-      max-request-size: 50B
+      max-request-size: 50MB
 
-  #openai configurations
+  #gemini (openai-compatible) configurations
   ai:
     openai:
-      api-key: ${OPEN_API_KEY:demokey}
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
+      api-key: ${GEMINI_API_KEY:demokey}
       chat:
-        model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
-        temperature: 0.2
+        options:
+          model: ${GEMINI_CHAT_MODEL:gemini-3.5-flash-lite}
+          temperature: 0.2
       embedding:
-        model: ${OPEN_AI_EMBEDDING_MODEL:text-embedding3-small}
+        options:
+          model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+          dimensions: 1536
     vectorstore:
       pgvector:
         index-type: HNSW
